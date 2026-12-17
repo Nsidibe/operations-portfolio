@@ -8,7 +8,7 @@ An automated, LLM-powered screening pipeline that replaces rigid ATS keyword mat
 
 <div align="center">
   <!-- REPLACE THE LINK BELOW WITH A SCREENSHOT OR GIF OF YOUR TERMINAL RUNNING -->
-  <img src="https://github.com/Nsidibe/operations-portfolio/commit/ce10d735122f7c0267488c7b1cb005fd3bff73ce#diff-4d98fbc1af77f1595d530053eb96687e0d8b10292e8cd687d7d713b201f5025b" alt="Project Demo" width="800"/>
+  <img src="https://github.com/Nsidibe/operations-portfolio/blob/main/AI_resume_matcher.png" alt="Project Demo" width="800"/>
 </div>
 
 ## 📖 About The Project
