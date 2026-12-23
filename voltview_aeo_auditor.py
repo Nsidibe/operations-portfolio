@@ -14,7 +14,7 @@ except ImportError:
 # PAGE CONFIG & SWISS-EDITORIAL STYLING (SHARP 0PX CORNERS, HIGH CONTRAST)
 # ==============================================================================
 st.set_page_config(
-    page_title="VoltView | AEO/GEO Visibility & Accuracy Auditor",
+    page_title="VoltView AI Search Visibility Prototype",
     page_icon="⚡",
     layout="wide",
     initial_sidebar_state="expanded",
