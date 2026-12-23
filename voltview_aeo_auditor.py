@@ -366,8 +366,7 @@ def build_markdown_report(results: list, ground_truth: str, mode_label: str) -> 
             ]
         )
     lines.extend(["## Verified Ground Truth Baseline", "```text", ground_truth.strip(), "```"])
-    return "
-".join(lines)
+    return "\n".join(lines)
 
 
 # ==============================================================================
