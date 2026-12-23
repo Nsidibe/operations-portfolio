@@ -437,7 +437,7 @@ st.markdown("<br>", unsafe_allow_html=True)
 tab_audit, tab_fixes, tab_mcp = st.tabs(
     [
         "01 // LLM Audit & Accuracy Tracker",
-        "02 // Marketing & Content Fix Queue",
+        "02 // Expert Review & Content Fix Queue",
         "03 // Autonomous Crawler & MCP Architecture",
     ]
 )
