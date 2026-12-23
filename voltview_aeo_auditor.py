@@ -405,7 +405,7 @@ with st.sidebar:
 # MAIN HEADER & KPI SCORECARD
 # ==============================================================================
 st.markdown('<div class="vv-kicker">PRODUCT &amp; COMMERCIAL OPS PROTOTYPE // AEO &amp; BRAND ACCURACY</div>', unsafe_allow_html=True)
-st.markdown('<h1 class="vv-title">VoltView AI Visibility &amp; Factual Accuracy Auditor</h1>', unsafe_allow_html=True)
+st.markdown('<h1 class="vv-title">VoltView AI Search Visibility Prototype</h1>', unsafe_allow_html=True)
 st.markdown(
     '<p class="vv-subtitle">Audits how VoltView appears across LLM buyer queries, catches commission/savings hallucinations against ground truth, and generates ready-to-ship content fixes.</p>',
     unsafe_allow_html=True,
