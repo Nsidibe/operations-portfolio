@@ -1,257 +1,96 @@
-import os
-import re
-import json
-import time
-import pdfplumber
+import json, os
+from datetime import date, timedelta
+from pathlib import Path
 import pandas as pd
 import streamlit as st
 from anthropic import Anthropic
-from dotenv import load_dotenv
 
-load_dotenv()
+DATA = Path(__file__).parent / "data"
+st.set_page_config(page_title="Launch Radar", layout="wide")
+st.title("Launch Radar")
+st.caption("Independent demo by Lanre Adeoye, not an Astute product. Public data only. Nothing is sent.")
 
-# --- SAMPLE DATA FOR ZERO-COST PUBLIC DEMO ---
-DEMO_JD = (
-    "We are looking for a Mid-Level Data Analyst with 3+ years of Python and SQL "
-    "experience, plus Tableau/PowerBI dashboarding and strong stakeholder communication."
-)
+PROMPT = """You help a GTM associate draft outreach about creator marketing for tech launches
+(Astute matches B2B companies with newsletter, podcast, LinkedIn, X and YouTube creators).
+Use ONLY the facts below. Never invent metrics, names or events.
+Company: {company}
+What they do: {what}
+Signal: {signal} (announced {date})
+Return only JSON with keys: score (integer 1-10 for fit and timing), reason (one sentence),
+buyer_role, email (subject line then under 80 words), linkedin (under 280 characters),
+call_opener (two spoken sentences ending in a question). No em dashes."""
 
-DEMO_CANDIDATES = [
-    {
-        "Candidate File": "Amara_Okafor_Senior_Data_Analyst.pdf",
-        "Summary": "4.5 yrs Data Analyst | Python (Pandas, NumPy), PostgreSQL, Tableau, PowerBI | Led commercial KPI reporting.",
-        "Fit Score": 94,
-        "Rationale": [
-            "4.5 years of hands-on experience in Python (Pandas/NumPy) and SQL exceeding the 3+ year requirement.",
-            "Built automated executive dashboards in both Tableau and PowerBI across commercial and ops teams.",
-            "Demonstrated strong stakeholder communication by translating churn models into weekly leadership briefs."
-        ],
-    },
-    {
-        "Candidate File": "David_Mensah_Product_Ops_Analyst.pdf",
-        "Summary": "3 yrs Product & Growth Analyst | SQL, Python scripting, Looker Studio | A/B testing & funnel analytics.",
-        "Fit Score": 78,
-        "Rationale": [
-            "Meets the 3-year analytical experience threshold with strong SQL querying and Python data-cleaning workflows.",
-            "Experienced in Looker Studio and self-serve reporting, though lacks direct Tableau or PowerBI production experience.",
-            "Strong cross-functional communication working directly with product managers and engineering leads."
-        ],
-    },
-    {
-        "Candidate File": "Chloe_Bennett_Junior_BI_Associate.pdf",
-        "Summary": "1.5 yrs BI Associate | Excel, PowerBI, basic SQL | Financial reporting & monthly variance tracking.",
-        "Fit Score": 54,
-        "Rationale": [
-            "Solid foundation in PowerBI dashboard maintenance and structured financial reporting.",
-            "Falls short on experience (1.5 years vs. 3+ years required) and lacks production Python experience.",
-            "SQL usage is limited to basic SELECT/JOIN queries rather than complex analytical pipelines."
-        ],
-    },
-]
+def draft(client, model, row):
+    msg = client.messages.create(model=model, max_tokens=4000, messages=[
+        {"role": "user", "content": PROMPT.format(**row)}])
+    text = "".join(b.text for b in msg.content if b.type == "text")
+    out = json.loads(text[text.find("{"):text.rfind("}") + 1])
+    return {k: v.replace("\u2014", ", ") if isinstance(v, str) else v for k, v in out.items()}
 
-
-def get_anthropic_client(user_api_key: str | None = None):
-    """Resolves API key from user input, Streamlit Secrets, or local .env."""
-    api_key = (
-        (user_api_key or "").strip()
-        or st.secrets.get("ANTHROPIC_API_KEY", "")
-        or os.environ.get("ANTHROPIC_API_KEY", "")
-    )
-    if not api_key:
-        return None
-    return Anthropic(api_key=api_key)
-
-
-def extract_text_from_upload(uploaded_file):
-    """Extracts text from a Streamlit UploadedFile object."""
-    text = ""
-    try:
-        with pdfplumber.open(uploaded_file) as pdf:
-            for page in pdf.pages:
-                page_text = page.extract_text()
-                if page_text:
-                    text += page_text + "\n"
-        return text.strip()
-    except Exception as e:
-        st.error(f"Error reading {uploaded_file.name}: {e}")
-        return None
-
-
-def evaluate_candidate(client: Anthropic, resume_text: str, job_desc: str):
-    """Sends the resume and job description to Claude and returns a JSON dict."""
-    prompt = f"""
-    You are an expert technical recruiter. Evaluate the following resume against the job description.
-
-    Job Description:
-    {job_desc}
-
-    Resume Text:
-    {resume_text}
-
-    Respond STRICTLY in JSON format with exactly two keys:
-    1. "Fit Score": An integer from 0 to 100 representing how well the candidate matches the job.
-    2. "Rationale": A list of exactly 3 bullet points explaining the score (highlighting key matches or missing skills).
-
-    Do not include any introductory text, markdown formatting, or explanations outside of the JSON block.
-    """
-
-    try:
-        response = client.messages.create(
-            model="claude-haiku-4-5-20251001",
-            max_tokens=1000,
-            messages=[{"role": "user", "content": prompt}],
-        )
-
-        raw_json = next((block.text for block in response.content if block.type == "text"), None)
-        if not raw_json:
-            return None
-
-        # Strip markdown code fences if Claude wraps the JSON
-        cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_json.strip())
-        return json.loads(cleaned)
-
-    except Exception as e:
-        st.error(f"API Error: {e}")
-        return None
-
-
-# --- STREAMLIT UI ---
-st.set_page_config(page_title="AI Resume Matcher", page_icon="🎯", layout="wide")
-
-st.title("🎯 Talent Engineering: AI Resume Matcher")
-st.markdown("Evaluate candidate resumes against a job description to generate a ranked, evidence-backed leaderboard.")
-
-# Sidebar for Mode & Inputs
 with st.sidebar:
-    st.header("0. Run Mode")
-    mode = st.radio(
-        "Choose how to test the app:",
-        ["Demo Mode (Sample Resumes)", "Live Mode (Upload PDFs)"],
-        help="Demo Mode runs pre-loaded sample candidates with zero API cost. Live Mode evaluates uploaded PDFs via Claude.",
-    )
+    key = st.text_input("Anthropic API key", type="password", help="Only needed to generate new drafts.")
+    model = st.text_input("Model", os.getenv("CLAUDE_MODEL", "claude-sonnet-5-6"))
 
-    user_key = ""
-    if mode == "Live Mode (Upload PDFs)":
-        user_key = st.text_input(
-            "Anthropic API Key",
-            type="password",
-            placeholder="sk-ant-...",
-            help="Required if no server key is configured in Streamlit Secrets.",
-        )
+outbound, creators = st.tabs(["Signal to sequence", "Creator campaign chaser"])
 
-    st.divider()
-    st.header("1. Job Description")
-    job_description = st.text_area(
-        "Job requirements:",
-        height=240,
-        value=DEMO_JD,
-        disabled=(mode == "Demo Mode (Sample Resumes)"),
-    )
+with outbound:
+    upload = st.file_uploader("Companies CSV (company, what, signal, date, source)", type="csv")
+    companies = pd.read_csv(upload or DATA / "companies.csv")
+    n = st.slider("Companies to process", 1, len(companies), min(5, len(companies)))
+    if st.button("Score and draft", type="primary", disabled=not key):
+        client, results, bar = Anthropic(api_key=key), [], st.progress(0.0)
+        for i, row in enumerate(companies.head(n).to_dict("records")):
+            try:
+                results.append({**row, **draft(client, model, row), "approved": False})
+            except Exception as e:
+                st.warning(f"{row['company']}: could not draft ({e})")
+            bar.progress((i + 1) / n)
+        if results:
+            st.session_state.scored = pd.DataFrame(results).sort_values("score", ascending=False)
+    scored = st.session_state.get("scored")
+    if scored is None and (DATA / "scored.csv").exists():
+        scored = pd.read_csv(DATA / "scored.csv")
+    if scored is None:
+        st.info("Add an API key in the sidebar, then score the list.")
+        st.dataframe(companies, hide_index=True, column_config={"source": st.column_config.LinkColumn()})
+    else:
+        cols = ["approved", "score", "company", "reason", "buyer_role", "email", "linkedin",
+                "call_opener", "source", "what", "signal", "date"]
+        edited = st.data_editor(scored[cols], hide_index=True, column_config={
+            "source": st.column_config.LinkColumn(),
+            "approved": st.column_config.CheckboxColumn()})
+        a, b = st.columns(2)
+        a.download_button("Download approved", edited[edited.approved].to_csv(index=False), "approved.csv")
+        b.download_button("Download all (save as data/scored.csv)", edited.to_csv(index=False), "scored.csv")
 
-# Main Area
-if mode == "Demo Mode (Sample Resumes)":
-    st.info(
-        "**Portfolio Demo Mode active:** Pre-loaded with 3 sample candidate CVs so you can test the screening workflow immediately without uploading files or using API credits."
-    )
-    st.subheader("2. Sample Candidate Pool")
-    sample_preview = pd.DataFrame(
-        [{"Candidate File": c["Candidate File"], "Profile Snapshot": c["Summary"]} for c in DEMO_CANDIDATES]
-    )
-    st.dataframe(sample_preview, hide_index=True, use_container_width=True)
+with creators:
+    st.caption("Sample data. These creators and campaigns are fictional.")
+    up = st.file_uploader("Roster CSV", type="csv", key="roster")
+    df = pd.read_csv(up or DATA / "creators.csv")
+    today = date.today()
+    if "due_in_days" in df:
+        df["due_date"] = [today + timedelta(days=int(d)) for d in df.due_in_days]
+    df["due_date"] = pd.to_datetime(df.due_date).dt.date
 
-    if st.button("🚀 Run Analysis", type="primary"):
-        my_bar = st.progress(0, text="Analyzing sample candidates...")
-        results = []
-        for i, candidate in enumerate(DEMO_CANDIDATES):
-            time.sleep(0.35)
-            bullets = "\n".join([f"• {b}" for b in candidate["Rationale"]])
-            results.append({
-                "Candidate File": candidate["Candidate File"],
-                "Fit Score": candidate["Fit Score"],
-                "AI Rationale": bullets,
-            })
-            my_bar.progress((i + 1) / len(DEMO_CANDIDATES), text=f"Analyzed {candidate['Candidate File']}")
+    def flag(r):
+        if r.status == "live":
+            return "Payout due" if r.paid == "no" else "Done"
+        if r.due_date < today:
+            return "Late"
+        if (r.due_date - today).days <= 3 and r.status != "draft approved":
+            return "At risk"
+        return "On track"
 
-        st.success("Analysis Complete!")
-        df = pd.DataFrame(results).sort_values(by="Fit Score", ascending=False).reset_index(drop=True)
-
-        st.subheader("🏆 Candidate Leaderboard")
-        st.dataframe(
-            df,
-            column_config={
-                "Fit Score": st.column_config.ProgressColumn(
-                    "Fit Score",
-                    help="The contextual match score",
-                    format="%d",
-                    min_value=0,
-                    max_value=100,
-                ),
-            },
-            hide_index=True,
-            use_container_width=True,
-        )
-
-        csv = df.to_csv(index=False).encode("utf-8")
-        st.download_button(
-            label="📥 Download Results as CSV",
-            data=csv,
-            file_name="candidate_scores.csv",
-            mime="text/csv",
-        )
-
-else:
-    st.subheader("2. Upload Candidates")
-    uploaded_files = st.file_uploader("Upload PDF Resumes", type="pdf", accept_multiple_files=True)
-
-    if st.button("🚀 Run Analysis", type="primary"):
-        client = get_anthropic_client(user_key)
-        if not client:
-            st.error("Please enter an Anthropic API key in the sidebar (or switch to Demo Mode).")
-        elif not uploaded_files:
-            st.warning("Please upload at least one PDF resume.")
-        elif not job_description.strip():
-            st.warning("Please provide a Job Description in the sidebar.")
-        else:
-            results = []
-            my_bar = st.progress(0, text="Analyzing candidates...")
-
-            for i, file in enumerate(uploaded_files):
-                text = extract_text_from_upload(file)
-                if text and len(text) > 50:
-                    evaluation = evaluate_candidate(client, text, job_description)
-                    if evaluation:
-                        bullets = "\n".join([f"• {b}" for b in evaluation.get("Rationale", [])])
-                        results.append({
-                            "Candidate File": file.name,
-                            "Fit Score": evaluation.get("Fit Score", 0),
-                            "AI Rationale": bullets,
-                        })
-                my_bar.progress((i + 1) / len(uploaded_files), text=f"Analyzed {file.name}")
-
-            if results:
-                st.success("Analysis Complete!")
-                df = pd.DataFrame(results).sort_values(by="Fit Score", ascending=False).reset_index(drop=True)
-
-                st.subheader("🏆 Candidate Leaderboard")
-                st.dataframe(
-                    df,
-                    column_config={
-                        "Fit Score": st.column_config.ProgressColumn(
-                            "Fit Score",
-                            help="The contextual match score",
-                            format="%d",
-                            min_value=0,
-                            max_value=100,
-                        ),
-                    },
-                    hide_index=True,
-                    use_container_width=True,
-                )
-
-                csv = df.to_csv(index=False).encode("utf-8")
-                st.download_button(
-                    label="📥 Download Results as CSV",
-                    data=csv,
-                    file_name="candidate_scores.csv",
-                    mime="text/csv",
-                )
+    df["flag"] = df.apply(flag, axis=1)
+    st.dataframe(df[["flag", "creator", "channel", "deliverable", "due_date", "status", "rate_gbp"]], hide_index=True)
+    st.metric("Payouts due", f"\u00a3{df.loc[df.flag == 'Payout due', 'rate_gbp'].sum():,.0f}")
+    st.subheader("Today's actions")
+    for r in df[df.flag.isin(["Late", "At risk", "Payout due"])].itertuples():
+        if r.flag == "Payout due":
+            st.write(f"Pay {r.creator} \u00a3{r.rate_gbp:,.0f} for the {r.deliverable}.")
+            continue
+        ask = ("can you send me a new go-live date today?" if r.flag == "Late"
+               else "are you on track, and is anything blocking you?")
+        st.write(f"**{r.flag}: {r.creator}**")
+        st.code(f"Hi {r.creator.split()[0]}, your {r.deliverable} is due {r.due_date:%d %b}. "
+                f"Just checking in: {ask}", language=None, wrap_lines=True)

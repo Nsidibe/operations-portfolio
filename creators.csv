@@ -1,0 +1,7 @@
+creator,channel,deliverable,rate_gbp,due_in_days,status,paid
+Sample Ana,Newsletter,sponsored slot,600,-2,briefed,no
+Sample Ben,LinkedIn,launch post,350,1,briefed,no
+Sample Chi,YouTube,60 second integration,1500,9,briefed,no
+Sample Dee,X,launch thread,250,2,draft approved,no
+Sample Eli,Podcast,mid-roll read,800,-5,live,no
+Sample Fay,LinkedIn,launch post,300,-7,live,yes
