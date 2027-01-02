@@ -6,12 +6,12 @@ import streamlit as st
 from anthropic import Anthropic
 
 DATA = Path(__file__).parent / "data"
-st.set_page_config(page_title="Astute GTM & Creator Ops Engine", layout="wide")
-st.title("Astute GTM & Creator Ops Engine")
-st.caption("GTM workflow prototype built by Lanre Adeoye for Astute")
+st.set_page_config(page_title="GTM & Creator Campaign Ops Engine", layout="wide")
+st.title("GTM & Creator Campaign Ops Engine")
+st.caption("GTM & creator operations workflow prototype built by Lanre Adeoye")
 
 PROMPT = """You help a GTM associate draft outreach about creator marketing for tech launches
-(Astute matches B2B companies with newsletter, podcast, LinkedIn, X and YouTube creators).
+(matching B2B companies with newsletter, podcast, LinkedIn, X and YouTube creators).
 Use ONLY the facts below. Never invent metrics, names or events.
 Company: {company}
 What they do: {what}
@@ -29,9 +29,9 @@ def draft(client, model, row):
 
 with st.sidebar:
     key = st.text_input("Anthropic API key", type="password", help="Only needed to generate new drafts.")
-    model = st.text_input("Model", os.getenv("CLAUDE_MODEL", "claude-sonnet-5-6"))
+    model = st.text_input("Model", os.getenv("CLAUDE_MODEL", "claude-sonnet-4-6"))
 
-outbound, creators = outbound, creators = st.tabs(["B2B Outbound Tracker", "Creator Deliverable & Payout Tracker"])
+outbound, creators = st.tabs(["B2B Outbound Tracker", "Creator Deliverable & Payout Tracker"])
 
 with outbound:
     upload = st.file_uploader("Companies CSV (company, what, signal, date, source)", type="csv")
