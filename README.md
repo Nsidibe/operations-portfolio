@@ -1,19 +1,23 @@
-# Launch Radar
+# Operations & GTM Engineering Portfolio — Lanre Adeoye
 
-Turns funding signals into ranked outreach drafts, and flags creator campaigns that need chasing.
+High-agency **0-to-1 operator and MBA (London Business School)** building lightweight AI tools in **Python, Streamlit, and the Anthropic Claude API** to eliminate manual bottlenecks across GTM, Talent Operations, and Customer Success.
 
-## Run
-    pip install -r requirements.txt
-    streamlit run app.py
+🔗 [LinkedIn](https://www.linkedin.com/in/adeoye-lanre/) | 📧 [Your Email]
 
-Paste your Anthropic API key in the sidebar. It is not saved.
+---
 
-## Publish
-1. Run the list, edit the drafts, download all, save as `data/scored.csv`.
-2. Push this folder to GitHub.
-3. Deploy `app.py` on Streamlit Community Cloud. Visitors see the saved drafts without a key.
+## Live AI & Operations Prototypes
 
-## Limits
-- Company data was taken from presspool.ai's 6 to 12 December 2026 funding list. Open each source before use.
-- Creator data is fictional.
-- Nothing is sent. Do not send drafts in Astute's name without permission.
+| Prototype | Business Problem Solved | Stack | Links |
+| :--- | :--- | :--- | :--- |
+| **1. GTM & Creator Campaign Ops Engine** | Qualifies B2B funding signals, scores ICP fit (1–10), drafts source-grounded multi-channel outreach with human-in-the-loop review, and tracks creator deliverable SLAs & payouts. | Python, Streamlit, Anthropic Claude API, Pandas | [Live App](https://gtmengineandcreatortracker.streamlit.app/) · [Code](./launch-radar) |
+| **2. AI Search Visibility (AEO) Auditor** | Tests how AI assistants answer buyer queries, flags positioning misstatements and competitor blind spots, and queues page/schema fixes for expert review. | Python, Streamlit, Anthropic Claude API | [Live App](https://aisearchauditor.streamlit.app/) · [Code](./ai-search-auditor) |
+| **3. AI Resume-to-JD Matching Engine** | Automates candidate screening against structured role criteria with transparent fit scoring and gap summaries. | Python, Streamlit, LLM APIs | [Live App](#) · [Code](./app.py) |
+| **4. Internal Mobility & Skills-Gap Mapper** | Maps internal employee capabilities against open team roles to surface upskilling paths and internal transfers. | Python, Streamlit, Pandas | [Live App](#) · [Code](./mobility_app.py) |
+| **5. Customer Support Ticket Triage** | Classifies incoming support requests by urgency and category, routing high-priority tickets with drafted replies. | Python, Streamlit, LLM APIs | [Live App](#) · [Code](./triage_app.py) |
+
+---
+
+## Core Design Principles
+* **Grounded & Human-in-the-Loop:** LLMs score, classify, and draft outputs from verified baseline data; operators review and approve before external actions fire.
+* **Built for Speed:** Prototyped rapidly in Python and Streamlit to validate workflows before scaling into production CRM, webhook, and Slack integrations.
