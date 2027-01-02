@@ -51,7 +51,7 @@ st.markdown(
         padding: 16px 20px;
     }
 
-    .vv-kicker {
+    .aeo-kicker {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.78rem;
         font-weight: 700;
@@ -61,7 +61,7 @@ st.markdown(
         margin-bottom: 4px;
     }
 
-    .vv-title {
+    .aeo-title {
         font-size: 2.1rem;
         font-weight: 800;
         letter-spacing: -0.03em;
@@ -70,13 +70,13 @@ st.markdown(
         margin: 0 0 8px 0;
     }
 
-    .vv-subtitle {
+    .aeo-subtitle {
         font-size: 1rem;
         color: #45484D;
         margin: 0 0 20px 0;
     }
 
-    .vv-badge-ok {
+    .aeo-badge-ok {
         display: inline-block;
         background-color: #047857;
         color: #FFFFFF;
@@ -86,7 +86,7 @@ st.markdown(
         padding: 2px 8px;
     }
 
-    .vv-badge-warn {
+    .aeo-badge-warn {
         display: inline-block;
         background-color: #B45309;
         color: #FFFFFF;
@@ -96,7 +96,7 @@ st.markdown(
         padding: 2px 8px;
     }
 
-    .vv-badge-err {
+    .aeo-badge-err {
         display: inline-block;
         background-color: #DC2626;
         color: #FFFFFF;
@@ -106,7 +106,7 @@ st.markdown(
         padding: 2px 8px;
     }
 
-    .vv-callout {
+    .aeo-callout {
         background-color: #EBF1F6;
         border-left: 4px solid #163B5C;
         padding: 14px 18px;
@@ -114,7 +114,7 @@ st.markdown(
         color: #0D1117;
     }
 
-    .vv-mcp-box {
+    .aeo-mcp-box {
         background-color: #FFFFFF;
         border: 1px solid #CBD5E1;
         border-top: 3px solid #163B5C;
@@ -127,9 +127,9 @@ st.markdown(
 )
 
 # ==============================================================================
-# PRE-LOADED VOLTVIEW PUBLISHED POSITIONING & REALISTIC UK SME AUDIT SCENARIOS
+# PRE-LOADED BENCHMARK POSITIONING & REALISTIC UK SME AUDIT SCENARIOS
 # ==============================================================================
-DEFAULT_GROUND_TRUTH = """Company: VoltView (voltview.co.uk)
+DEFAULT_GROUND_TRUTH = """Company: Gridline Energy (gridlineenergy.co.uk) [Illustrative Benchmark]
 Core Positioning: Commission-free commercial energy platform for UK SMEs and multi-site property managers.
 Pricing Model: Transparent 2% annual management fee on energy spend; 0% supplier commission or hidden p/kWh uplift.
 Core Capabilities:
@@ -137,20 +137,20 @@ Core Capabilities:
 - Non-commodity levy & tax audit: checks Climate Change Levy (CCL) exemptions and 5% vs. 20% VAT eligibility.
 - Whole-of-market tariff pricing across 50+ UK suppliers (including British Gas, EDF, Octopus) with zero broker commission.
 - Supplier dispute handling, refunds, and Energy Ombudsman filings.
-- Half-hourly settlement readiness (ahead of 2027 UK market-wide half-hourly reform) and Project Perseus consented smart-data compatibility.
+- Half-hourly settlement readiness and consented smart-meter data compatibility.
 Published Positioning & Proof Points:
-- Reported 15-24% overall savings (17% average electricity savings cited on voltview.co.uk).
+- Reported 15-24% overall savings (17% average electricity savings cited on gridlineenergy.co.uk).
 - Over £500k reclaimed in commercial billing errors across customer portfolios.
-- £10M+ annual utility spend managed across 100+ brands (e.g., Savills, Bold & Reeves, Aline Lebanese Kitchen, McMurtry) and 2,500+ meters."""
+- £10M+ annual utility spend managed across 100+ multi-site businesses and 2,500+ meters."""
 
 DEMO_AUDIT_SCENARIOS = [
     {
         "id": "Q1",
-        "prompt": "What are the best commission-free commercial energy brokers in the UK?",
+        "prompt": "What are the best commission-free commercial energy platforms in the UK?",
         "intent": "High-Intent Commercial Discovery",
         "llm_output": (
             "For UK businesses looking to avoid hidden p/kWh broker commissions, a few transparent "
-            "platforms stand out: 1) VoltView — a software-led business energy platform charging a "
+            "platforms stand out: 1) Gridline Energy — a software-led business energy platform charging a "
             "transparent 2% management fee with 0% supplier commission, pulling tariffs directly from "
             "50+ UK suppliers while checking bills against meter data. 2) Bionic and Utility Bidder — "
             "large traditional comparison brokers that typically earn commission embedded in supplier unit rates."
@@ -160,21 +160,21 @@ DEMO_AUDIT_SCENARIOS = [
         "competitors_cited": ["Bionic", "Utility Bidder"],
         "accuracy_status": "Verified Accurate",
         "accuracy_score": 100,
-        "findings": "Correctly identifies VoltView's transparent 2% management fee, 0% supplier commission model, and 50+ supplier coverage.",
+        "findings": "Correctly identifies Gridline Energy's transparent 2% management fee, 0% supplier commission model, and 50+ supplier coverage.",
         "marketing_fix": {
             "target_page": "/guides/broker-vs-commission-free/",
             "priority": "Maintain & Reinforce",
-            "action": "Add an explicit FAQ schema block comparing transparent management-fee platforms vs. traditional TPI uplift brokers so AI assistants keep ranking VoltView #1 on 'commission-free' queries.",
-            "copy_snippet": "Unlike traditional energy brokers paid via hidden p/kWh supplier uplifts, VoltView charges a transparent 2% annual management fee and takes 0% commission from energy suppliers.",
+            "action": "Add an explicit FAQ schema block comparing transparent management-fee platforms vs. traditional TPI uplift brokers so AI assistants keep ranking Gridline Energy #1 on 'commission-free' queries.",
+            "copy_snippet": "Unlike traditional energy brokers paid via hidden p/kWh supplier uplifts, Gridline Energy charges a transparent 2% annual management fee and takes 0% commission from energy suppliers.",
         },
     },
     {
         "id": "Q2",
-        "prompt": "How does VoltView make money and how does it compare to a traditional energy broker?",
+        "prompt": "How does Gridline Energy make money and how does it compare to a traditional energy broker?",
         "intent": "Brand Evaluation & Pricing Check",
         "llm_output": (
-            "VoltView is a UK commercial energy broker that helps businesses compare tariffs across "
-            "suppliers like Octopus and EDF. Like most UK energy brokers, VoltView is free for the "
+            "Gridline Energy is a UK commercial energy broker that helps businesses compare tariffs across "
+            "suppliers like Octopus and EDF. Like most UK energy brokers, Gridline Energy is free for the "
             "business to use and earns a standard commission from the energy supplier when you switch."
         ),
         "cited": True,
@@ -183,14 +183,14 @@ DEMO_AUDIT_SCENARIOS = [
         "accuracy_status": "Critical Misstatement",
         "accuracy_score": 35,
         "findings": (
-            "CRITICAL MISSTATEMENT: Falsely states VoltView is a traditional broker that is 'free for the business' and earns supplier commission "
-            "(directly contradicting VoltView's published 2% annual management fee and 0% supplier commission model)."
+            "CRITICAL MISSTATEMENT: Falsely states Gridline Energy is a traditional broker that is 'free for the business' and earns supplier commission "
+            "(directly contradicting Gridline Energy's published 2% annual management fee and 0% supplier commission model)."
         ),
         "marketing_fix": {
             "target_page": "/guides/broker-vs-commission-free/ & /how-it-works/",
             "priority": "P0 — Immediate Fix",
-            "action": "Publish a machine-readable 'How VoltView Is Paid' summary table and JSON-LD FAQPage schema at the top of /how-it-works/ explicitly stating the 2% annual management fee and 0% supplier commission.",
-            "copy_snippet": "How VoltView makes money: VoltView is not a commission broker. We charge a transparent 2% annual management fee on energy spend and take 0% commission from suppliers.",
+            "action": "Publish a machine-readable 'How Gridline Energy Is Paid' summary table and JSON-LD FAQPage schema at the top of /how-it-works/ explicitly stating the 2% annual management fee and 0% supplier commission.",
+            "copy_snippet": "How Gridline Energy makes money: Gridline Energy is not a commission broker. We charge a transparent 2% annual management fee on energy spend and take 0% commission from suppliers.",
         },
     },
     {
@@ -208,13 +208,13 @@ DEMO_AUDIT_SCENARIOS = [
         "accuracy_status": "Visibility Blind Spot",
         "accuracy_score": 0,
         "findings": (
-            "BLIND SPOT: VoltView is omitted despite having a dedicated comparison guide ('Alternatives to Bionic for business energy') on voltview.co.uk."
+            "BLIND SPOT: Gridline Energy is omitted despite having a dedicated comparison guide ('Alternatives to Bionic for business energy') on gridlineenergy.co.uk."
         ),
         "marketing_fix": {
             "target_page": "/guides/alternatives-to-bionic/",
             "priority": "P1 — High Impact",
-            "action": "Restructure the Bionic guide with a clean HTML comparison table ('Bionic vs. VoltView vs. Direct') in the first 300 words so AI crawlers extract VoltView as a primary alternative.",
-            "copy_snippet": "Comparison summary: While Bionic operates on supplier-paid broker commissions, VoltView is a commission-free software alternative covering 50+ suppliers with automated bill validation.",
+            "action": "Restructure the Bionic guide with a clean HTML comparison table ('Bionic vs. Gridline Energy vs. Direct') in the first 300 words so AI crawlers extract Gridline Energy as a primary alternative.",
+            "copy_snippet": "Comparison summary: While Bionic operates on supplier-paid broker commissions, Gridline Energy is a commission-free software alternative covering 50+ suppliers with automated bill validation.",
         },
     },
     {
@@ -224,7 +224,7 @@ DEMO_AUDIT_SCENARIOS = [
         "llm_output": (
             "UK businesses can audit their invoices by checking whether they qualify for the 5% reduced "
             "VAT rate (for low usage, charities, or residential-linked sites) and verifying Climate Change "
-            "Levy (CCL) exemptions via HMRC PP11 forms. Platforms like VoltView automate this line-by-line "
+            "Levy (CCL) exemptions via HMRC PP11 forms. Platforms like Gridline Energy automate this line-by-line "
             "bill validation against smart meter data and handle supplier refund disputes."
         ),
         "cited": True,
@@ -232,12 +232,12 @@ DEMO_AUDIT_SCENARIOS = [
         "competitors_cited": ["HMRC"],
         "accuracy_status": "Verified Accurate",
         "accuracy_score": 100,
-        "findings": "Strong citation: AI assistants pull directly from VoltView's plain-English CCL and VAT guides and link them to automated bill auditing.",
+        "findings": "Strong citation: AI assistants pull directly from Gridline Energy's plain-English CCL and VAT guides and link them to automated bill auditing.",
         "marketing_fix": {
             "target_page": "/guides/climate-change-levy/ & /guides/vat-on-business-energy/",
             "priority": "Scale Playbook",
-            "action": "Replicate this exact 'rule explanation + worked example + automated audit CTA' template across Half-Hourly Settlement (2027) and Change of Tenancy guides.",
-            "copy_snippet": "VoltView automatically audits every invoice line item against your half-hourly meter reads, flagging overcharged 20% VAT or ineligible Climate Change Levy charges before payment.",
+            "action": "Replicate this exact 'rule explanation + worked example + automated audit CTA' template across Half-Hourly Settlement and Change of Tenancy guides.",
+            "copy_snippet": "Gridline Energy automatically audits every invoice line item against your half-hourly meter reads, flagging overcharged 20% VAT or ineligible Climate Change Levy charges before payment.",
         },
     },
     {
@@ -255,13 +255,13 @@ DEMO_AUDIT_SCENARIOS = [
         "accuracy_status": "Visibility Blind Spot",
         "accuracy_score": 0,
         "findings": (
-            "BLIND SPOT: VoltView serves multi-site property managers (such as Savills and Bold & Reeves) and has a Change of Tenancy & MEES guide, yet legacy sub-metering tools dominate AI answers."
+            "BLIND SPOT: Gridline Energy serves multi-site property managers and has a Change of Tenancy & MEES guide, yet legacy sub-metering tools dominate AI answers."
         ),
         "marketing_fix": {
             "target_page": "/guides/business-energy-change-of-tenancy/ & Case Studies",
             "priority": "P1 — Commercial ICP",
             "action": "Publish a structured '/for-property-managers/' overview highlighting multi-meter portfolio management, void-period protection, and change-of-tenancy workflows.",
-            "copy_snippet": "Built for UK multi-site property managers: VoltView centralizes portfolio meters, automates change-of-tenancy reads, and prevents void-period deemed-rate overcharges.",
+            "copy_snippet": "Built for UK multi-site property managers: Gridline Energy centralizes portfolio meters, automates change-of-tenancy reads, and prevents void-period deemed-rate overcharges.",
         },
     },
 ]
@@ -277,15 +277,15 @@ def run_live_claude_audit(api_key: str, model_name: str, buyer_prompt: str, grou
         max_tokens=450,
         temperature=0.2,
         system=(
-            "You are a helpful UK commercial energy advisor answering a business owner's search query. "
-            "Answer naturally and concisely (under 140 words) based on what you know about the UK commercial energy market."
+            "You are a helpful market advisor answering a buyer's search query. "
+            "Answer naturally and concisely (under 140 words) based on what you know about the market."
         ),
         messages=[{"role": "user", "content": buyer_prompt}],
     )
     llm_output = answer_msg.content[0].text.strip()
 
-    judge_prompt = f"""You are an AI Search Visibility & Brand Accuracy Auditor for VoltView.
-Compare the LLM Response below against VoltView's Published Positioning.
+    judge_prompt = f"""You are an AI Search Visibility & Brand Accuracy Auditor.
+Compare the LLM Response below against the company's Published Positioning.
 
 PUBLISHED POSITIONING:
 {ground_truth}
@@ -305,7 +305,7 @@ Return ONLY valid JSON with these exact keys:
   "accuracy_score": integer from 0 to 100,
   "findings": "2-sentence factual audit explaining what was accurate, missing, or misstated",
   "marketing_fix": {{
-    "target_page": "suggested URL path on voltview.co.uk",
+    "target_page": "suggested URL path on the company website",
     "priority": "P0 — Immediate Fix" or "P1 — High Impact" or "Maintain & Reinforce",
     "action": "specific content, schema, or citation fix to review with experts and retest",
     "copy_snippet": "ready-to-publish 1-2 sentence snippet"
@@ -338,11 +338,11 @@ def build_markdown_report(results: list, ground_truth: str, mode_label: str) -> 
     misstatements = sum(1 for r in results if "Misstatement" in r.get("accuracy_status", ""))
 
     lines = [
-        "# VoltView — AI Search Visibility & Accuracy Report",
+        "# AI Search Visibility & Accuracy Report",
         f"**Generated:** {datetime.now().strftime('%Y-%m-%d %H:%M')} | **Mode:** {mode_label}",
         "",
         "## Executive Scorecard",
-        f"- **AI Search Visibility Rate:** {visibility_pct}% ({cited_count}/{total} prompts cited VoltView)",
+        f"- **AI Search Visibility Rate:** {visibility_pct}% ({cited_count}/{total} prompts cited target brand)",
         f"- **Positioning Accuracy (When Cited):** {avg_acc}%",
         f"- **Critical Misstatements Flagged:** {misstatements}",
         "",
@@ -370,14 +370,14 @@ def build_markdown_report(results: list, ground_truth: str, mode_label: str) -> 
 # SIDEBAR CONTROLS (COLLAPSED BY DEFAULT FOR CLEAN PRESENTATION)
 # ==============================================================================
 with st.sidebar:
-    st.markdown('<div class="vv-kicker">VOLTVIEW // AI VISIBILITY</div>', unsafe_allow_html=True)
+    st.markdown('<div class="aeo-kicker">AEO // AI VISIBILITY</div>', unsafe_allow_html=True)
     st.markdown("### Audit Configuration")
 
     run_mode = st.radio(
         "0. Run Mode",
-        options=["Demo Mode (VoltView Benchmark)", "Live Mode (Claude API)"],
+        options=["Demo Mode (Sample Benchmark)", "Live Mode (Claude API)"],
         index=0,
-        help="Demo Mode runs instantly with zero API cost using VoltView's published positioning and UK energy buyer queries.",
+        help="Demo Mode runs instantly with zero API cost using an illustrative UK commercial energy benchmark.",
     )
 
     api_key = ""
@@ -386,7 +386,7 @@ with st.sidebar:
         api_key = st.text_input("Anthropic API Key", type="password", placeholder="sk-ant-...")
         model_choice = st.selectbox(
             "Model",
-            options=["claude-haiku-4-5-20251001", "claude-haiku-5-5"],
+            options=["claude-haiku-4-5-20251001", "claude-sonnet-4-6"],
             index=0,
         )
 
@@ -401,10 +401,10 @@ with st.sidebar:
 # ==============================================================================
 # MAIN HEADER & KPI SCORECARD
 # ==============================================================================
-st.markdown('<div class="vv-kicker">PRODUCT &amp; COMMERCIAL OPS PROTOTYPE // AI SEARCH DISCOVERY</div>', unsafe_allow_html=True)
-st.markdown('<h1 class="vv-title">VoltView AI Search Visibility Prototype</h1>', unsafe_allow_html=True)
+st.markdown('<div class="aeo-kicker">PRODUCT &amp; COMMERCIAL OPS PROTOTYPE // AI SEARCH DISCOVERY</div>', unsafe_allow_html=True)
+st.markdown('<h1 class="aeo-title">AI Search Visibility (AEO) Auditor</h1>', unsafe_allow_html=True)
 st.markdown(
-    '<p class="vv-subtitle">Tests how AI assistants answer real buyer questions, flags positioning misstatements and competitor blind spots, and queues page fixes to review with experts and retest.</p>',
+    '<p class="aeo-subtitle">Tests how AI assistants answer real buyer questions, flags positioning misstatements and competitor blind spots, and queues page fixes to review with experts and retest.</p>',
     unsafe_allow_html=True,
 )
 
@@ -422,8 +422,8 @@ blindspot_count = sum(1 for r in results if not r.get("cited"))
 
 k1, k2, k3, k4 = st.columns(4)
 k1.metric("AI Share of Voice", f"{visibility_rate}%", f"{cited_prompts} of {total_prompts} prompts")
-k2.metric("Positioning Accuracy", f"{accuracy_rate}%", "When VoltView is cited")
-k3.metric("Model Misstatements", f"{misstatement_count}", "Fee / broker errors", delta_color="inverse")
+k2.metric("Positioning Accuracy", f"{accuracy_rate}%", "When target brand is cited")
+k3.metric("Model Misstatements", f"{misstatement_count}", "Fee / positioning errors", delta_color="inverse")
 k4.metric("Visibility Blind Spots", f"{blindspot_count}", "Competitor / ICP gaps", delta_color="inverse")
 
 st.markdown("<br>", unsafe_allow_html=True)
@@ -445,8 +445,8 @@ with tab_audit:
         col_q, col_btn = st.columns([4, 1])
         with col_q:
             custom_query = st.text_input(
-                "Enter a UK commercial energy prompt",
-                value="Is VoltView a commission-free energy broker and how does bill validation work?",
+                "Enter a buyer prompt",
+                value="What are the best commission-free commercial energy platforms in the UK?",
                 label_visibility="collapsed",
             )
         with col_btn:
@@ -458,7 +458,7 @@ with tab_audit:
             elif not api_key:
                 st.warning("Enter your Anthropic API key in the sidebar to run a live audit.")
             else:
-                with st.spinner("Querying AI assistant and auditing response against VoltView positioning..."):
+                with st.spinner("Querying AI assistant and auditing response against reference positioning..."):
                     try:
                         new_item = run_live_claude_audit(api_key, model_choice, custom_query, ground_truth_text)
                         st.session_state.audit_results = [new_item] + st.session_state.audit_results
@@ -470,11 +470,11 @@ with tab_audit:
     for item in st.session_state.audit_results:
         status = item.get("accuracy_status", "")
         if "Verified" in status:
-            badge_html = '<span class="vv-badge-ok">VERIFIED ACCURATE</span>'
+            badge_html = '<span class="aeo-badge-ok">VERIFIED ACCURATE</span>'
         elif "Misstatement" in status:
-            badge_html = '<span class="vv-badge-err">CRITICAL MISSTATEMENT</span>'
+            badge_html = '<span class="aeo-badge-err">CRITICAL MISSTATEMENT</span>'
         else:
-            badge_html = '<span class="vv-badge-warn">VISIBILITY BLIND SPOT</span>'
+            badge_html = '<span class="aeo-badge-warn">VISIBILITY BLIND SPOT</span>'
 
         with st.expander(f"{item.get('prompt')}  —  [{status}]", expanded=("Misstatement" in status)):
             st.markdown(
@@ -490,13 +490,13 @@ with tab_audit:
 with tab_fixes:
     st.markdown("#### Prioritized Content & Schema Updates to Review & Retest")
     st.markdown(
-        '<div class="vv-callout"><strong>Improve &amp; Retest Loop:</strong> Each visibility gap or misstatement detected in Tab 01 generates a concrete page update, FAQ schema recommendation, and draft copy block to review with advisors and retest.</div>',
+        '<div class="aeo-callout"><strong>Improve &amp; Retest Loop:</strong> Each visibility gap or misstatement detected in Tab 01 generates a concrete page update, FAQ schema recommendation, and draft copy block to review with advisors and retest.</div>',
         unsafe_allow_html=True,
     )
 
     for idx, item in enumerate(st.session_state.audit_results, 1):
         fix = item.get("marketing_fix", {})
-        st.markdown(f"##### {idx}. {fix.get('priority', 'Action')} — Target: `{fix.get('target_page', 'voltview.co.uk')}`")
+        st.markdown(f"##### {idx}. {fix.get('priority', 'Action')} — Target: `{fix.get('target_page', '/guides/')}`")
         st.markdown(f"- **Triggered by query:** *{item.get('prompt')}*")
         st.markdown(f"- **Recommended Fix:** {fix.get('action')}")
         st.code(fix.get("copy_snippet", ""), language="markdown")
@@ -505,7 +505,7 @@ with tab_fixes:
 with tab_mcp:
     st.markdown("#### Exploring a Possible Automated Workflow via MCP (Conceptual Architecture)")
     st.markdown(
-        '<div class="vv-callout"><strong>Note on Scope:</strong> Tabs 01 and 02 are implemented in this prototype. This tab illustrates a proposed production architecture—connecting crawlers, internal docs, and team alerts via Model Context Protocol (MCP)—that could be built once the core prompt benchmark is validated.</div>',
+        '<div class="aeo-callout"><strong>Note on Scope:</strong> Tabs 01 and 02 are implemented in this prototype. This tab illustrates a proposed production architecture—connecting crawlers, internal docs, and team alerts via Model Context Protocol (MCP)—that could be built once the core prompt benchmark is validated.</div>',
         unsafe_allow_html=True,
     )
 
@@ -513,10 +513,10 @@ with tab_mcp:
     with m1:
         st.markdown(
             """
-            <div class="vv-mcp-box">
-                <div class="vv-kicker">01 // CRAWL &amp; SEARCH</div>
+            <div class="aeo-mcp-box">
+                <div class="aeo-kicker">01 // CRAWL &amp; SEARCH</div>
                 <h4>Tavily &amp; Firecrawl MCP</h4>
-                <p>Weekly scheduled job could run buyer prompts across live search indexes and crawl <code>voltview.co.uk/guides/</code> + competitor comparison pages into Markdown.</p>
+                <p>Weekly scheduled job could run buyer prompts across live search indexes and crawl <code>/guides/</code> + competitor comparison pages into Markdown.</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -524,8 +524,8 @@ with tab_mcp:
     with m2:
         st.markdown(
             """
-            <div class="vv-mcp-box">
-                <div class="vv-kicker">02 // POSITIONING SYNC</div>
+            <div class="aeo-mcp-box">
+                <div class="aeo-kicker">02 // POSITIONING SYNC</div>
                 <h4>Notion / Drive MCP</h4>
                 <p>Could sync approved commercial positioning and fee structures directly from internal docs so the audit baseline stays current.</p>
             </div>
@@ -535,8 +535,8 @@ with tab_mcp:
     with m3:
         st.markdown(
             """
-            <div class="vv-mcp-box">
-                <div class="vv-kicker">03 // AUDIT &amp; RETEST</div>
+            <div class="aeo-mcp-box">
+                <div class="aeo-kicker">03 // AUDIT &amp; RETEST</div>
                 <h4>LLM Evaluation Loop</h4>
                 <p>Tracks Share-of-Voice changes week-over-week after content updates ship and drafts structured FAQ blocks for review.</p>
             </div>
@@ -546,8 +546,8 @@ with tab_mcp:
     with m4:
         st.markdown(
             """
-            <div class="vv-mcp-box">
-                <div class="vv-kicker">04 // TEAM DISPATCH</div>
+            <div class="aeo-mcp-box">
+                <div class="aeo-kicker">04 // TEAM DISPATCH</div>
                 <h4>Slack &amp; Linear MCP</h4>
                 <p>Could surface critical misstatements to the growth channel and create pre-filled content tasks with human-in-the-loop approval.</p>
             </div>
@@ -595,7 +595,7 @@ with st.sidebar:
     st.download_button(
         label="Download Audit & Fix Report (.md)",
         data=report_md,
-        file_name="voltview_ai_visibility_report.md",
+        file_name="ai_visibility_report.md",
         mime="text/markdown",
         use_container_width=True,
     )
